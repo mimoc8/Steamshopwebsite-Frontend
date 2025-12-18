@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SteamShop | Game Bản Quyền Giá Rẻ</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      tailwind = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              steam: {
+                bg: "#0f1014",
+                card: "#1b2838",
+                hover: "#2a475e",
+                blue: "#66c0f4",
+                price: "#a4d007",
+                text: "#e1e1e1" /* Chữ sáng hơn */,
+              },
+            },
+            fontFamily: {
+              sans: ["Inter", "ui-sans-serif", "system-ui"],
+            },
+          },
+        },
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      defer
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+    ></script>
+  </head>
+
+  <body
+    class="bg-steam-bg text-steam-text font-sans antialiased relative selection:bg-steam-blue selection:text-black"
+  >
+    <canvas id="bg-canvas"></canvas>
+
+    <div
+      class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-blue-500/10 blur-[100px] rounded-full z-[-1] pointer-events-none"
+    ></div>
+
+    <header
+      class="sticky top-0 z-50 bg-[#171a21]/95 backdrop-blur-md border-b border-gray-700 shadow-2xl"
+    >
+      <nav
+        class="container mx-auto px-4 py-3 flex justify-between items-center"
+      >
+        <a href="#" class="flex items-center gap-2 group">
+          <svg
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            class="w-10 h-10 text-steam-blue group-hover:drop-shadow-[0_0_10px_rgba(102,192,244,0.8)] transition duration-300"
+          >
+            <path
+              d="M11.979 0C5.666 0 .502 5.065.004 11.353l6.095 2.508c.517-.611 1.293-1.002 2.158-1.002 1.558 0 2.82 1.262 2.82 2.82 0 .324-.055.634-.155.926l4.288 1.765c.343-.058.694-.092 1.05-.092 3.866 0 7-3.134 7-7s-3.134-7-7-7zm-4.71 13.917c-1.026 0-1.858.832-1.858 1.858 0 .17.026.334.072.49l-2.73-1.123c.314-1.92 1.96-3.398 3.96-3.398.375 0 .734.053 1.077.148l-1.006 2.025h.485zm4.71 2.925c-1.35 0-2.443-1.093-2.443-2.443s1.093-2.443 2.443-2.443 2.443 1.093 2.443 2.443-1.093 2.443-2.443 2.443z"
+            />
+          </svg>
+          <span
+            class="text-2xl font-black text-white tracking-wide uppercase italic"
+            >Steam<span class="text-steam-blue">Shop</span></span
+          >
+        </a>
+
+        <ul
+          class="hidden md:flex space-x-6 font-bold text-sm uppercase tracking-wide"
+        >
+          <li>
+            <a
+              href="#"
+              class="relative text-gray-300 hover:text-steam-blue transition duration-300 py-2 group"
+            >
+              Trang chủ
+              <span
+                class="absolute bottom-0 left-0 w-0 h-0.5 bg-steam-blue transition-all duration-300 group-hover:w-full shadow-[0_0_10px_#66c0f4]"
+              ></span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="relative text-gray-300 hover:text-steam-blue transition duration-300 py-2 group"
+            >
+              Game Mới
+              <span
+                class="absolute bottom-0 left-0 w-0 h-0.5 bg-steam-blue transition-all duration-300 group-hover:w-full shadow-[0_0_10px_#66c0f4]"
+              ></span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="relative text-gray-300 hover:text-steam-blue transition duration-300 py-2 group"
+            >
+              Top Bán Chạy
+              <span
+                class="absolute bottom-0 left-0 w-0 h-0.5 bg-steam-blue transition-all duration-300 group-hover:w-full shadow-[0_0_10px_#66c0f4]"
+              ></span>
+            </a>
+          </li>
+          <li>
+            <a
+              href="#"
+              class="relative text-gray-300 hover:text-steam-blue transition duration-300 py-2 group"
+            >
+              Hướng dẫn
+              <span
+                class="absolute bottom-0 left-0 w-0 h-0.5 bg-steam-blue transition-all duration-300 group-hover:w-full shadow-[0_0_10px_#66c0f4]"
+              ></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="hidden md:flex items-center gap-4">
+          <a
+            href="#"
+            class="relative overflow-hidden bg-gradient-to-r from-steam-blue to-blue-600 text-white font-bold text-sm px-7 py-2.5 rounded-sm shadow-lg shadow-blue-500/30 transition-all duration-300 ease-in-out /* HIỆU ỨNG HOVER */ hover:scale-105 hover:from-white hover:to-white hover:text-[#171a21] hover:shadow-[0_0_20px_rgba(255,255,255,0.6)]"
+          >
+            Đăng nhập
+          </a>
+        </div>
+      </nav>
+    </header>
+    <section class="relative pt-16 pb-12 text-center z-10">
+      <div class="container mx-auto px-4">
+        <h1
+          class="text-4xl md:text-6xl font-black text-white mb-4 drop-shadow-2xl tracking-tighter"
+        >
+          KHO GAME STEAM OFFLINE <br />
+          <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-green-300 to-emerald-400 drop-shadow-[0_0_15px_rgba(250,204,21,0.6)]"
+          >
+            GIÁ CHỈ TỪ 20K
+          </span>
+        </h1>
+        <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto font-medium">
+          Sở hữu siêu phẩm AAA với giá rẻ bằng cốc trà sữa. Bảo hành trọn đời.
+        </p>
+      </div>
+    </section>
+
+    <main class="container mx-auto px-4 pb-20 z-10 relative">
+      <div
+        class="bg-[#1b2838] p-5 rounded-lg shadow-xl mb-10 border border-gray-600 flex flex-col md:flex-row gap-4 items-center justify-between sticky top-20 z-40"
+      >
+        <div class="relative w-full md:w-1/3">
+          <input
+            type="text"
+            placeholder="Nhập tên game bạn cần tìm..."
+            class="w-full bg-[#0f1014] text-white pl-10 pr-4 py-3 rounded border border-gray-600 focus:border-steam-blue focus:ring-1 focus:ring-steam-blue focus:outline-none transition"
+          />
+          <svg
+            class="w-5 h-5 text-gray-400 absolute left-3 top-3.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            ></path>
+          </svg>
+        </div>
+
+        <div
+          class="flex gap-3 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar"
+        >
+          <select
+            class="bg-[#2a475e] text-white px-4 py-2 rounded border border-gray-600 cursor-pointer hover:bg-[#3d6280] transition outline-none font-medium"
+          >
+            <option>🔥 Tất cả thể loại</option>
+            <option>Hành động (Action)</option>
+            <option>Nhập vai (RPG)</option>
+            <option>Kinh dị (Horror)</option>
+            <option>Thể thao (Sport)</option>
+            <option>Chiến thuật (Strategy)</option>
+          </select>
+
+          <select
+            class="bg-[#2a475e] text-white px-4 py-2 rounded border border-gray-600 cursor-pointer hover:bg-[#3d6280] transition outline-none font-medium"
+          >
+            <option>💰 Mọi mức giá</option>
+            <option>Dưới 20k</option>
+            <option>20k - 50k</option>
+            <option>Trên 50k</option>
+          </select>
+
+          <button
+            class="bg-steam-blue hover:bg-white hover:text-blue-600 text-white px-6 py-2 rounded font-bold transition"
+          >
+            Lọc
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-5"
+      >
+        <div
+          class="steam-card group relative rounded overflow-hidden border border-transparent hover:border-steam-blue transition-all duration-300 shadow-lg"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img
+              src="https://cdn.akamai.steamstatic.com/steam/apps/2358720/header.jpg"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            />
+            <div
+              class="absolute top-2 left-2 bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow z-10"
+            >
+              HOT
+            </div>
+
+            <div
+              class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20 backdrop-blur-sm gap-3"
+            >
+              <button
+                class="border-2 border-white text-white px-5 py-2 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#1b2838] transition-all duration-200 transform hover:scale-105 shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#16202d]">
+            <h3
+              class="text-white font-bold text-sm truncate mb-1 group-hover:text-steam-blue transition"
+            >
+              Black Myth: Wukong
+            </h3>
+            <div class="flex justify-between items-center mt-2">
+              <span
+                class="bg-[#4c6b22] text-[#a4d007] px-2 py-0.5 text-xs font-bold rounded"
+                >-95%</span
+              >
+              <div class="text-right">
+                <p class="text-[10px] text-gray-500 line-through">1.2tr</p>
+                <p class="text-steam-blue font-bold text-lg leading-none">
+                  50k
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="steam-card group relative rounded overflow-hidden border border-transparent hover:border-steam-blue transition-all duration-300 shadow-lg"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img
+              src="https://cdn.akamai.steamstatic.com/steam/apps/1245620/header.jpg"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20 backdrop-blur-sm gap-3"
+            >
+              <button
+                class="border-2 border-white text-white px-5 py-2 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#1b2838] transition-all duration-200 transform hover:scale-105 shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#16202d]">
+            <h3
+              class="text-white font-bold text-sm truncate mb-1 group-hover:text-steam-blue transition"
+            >
+              Elden Ring + DLC
+            </h3>
+            <div class="flex justify-between items-center mt-2">
+              <span
+                class="bg-[#4c6b22] text-[#a4d007] px-2 py-0.5 text-xs font-bold rounded"
+                >-90%</span
+              >
+              <div class="text-right">
+                <p class="text-[10px] text-gray-500 line-through">900k</p>
+                <p class="text-steam-blue font-bold text-lg leading-none">
+                  45k
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="steam-card group relative rounded overflow-hidden border border-transparent hover:border-steam-blue transition-all duration-300 shadow-lg"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img
+              src="https://cdn.akamai.steamstatic.com/steam/apps/271590/header.jpg"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20 backdrop-blur-sm gap-3"
+            >
+              <button
+                class="border-2 border-white text-white px-5 py-2 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#1b2838] transition-all duration-200 transform hover:scale-105 shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#16202d]">
+            <h3
+              class="text-white font-bold text-sm truncate mb-1 group-hover:text-steam-blue transition"
+            >
+              GTA V Premium
+            </h3>
+            <div class="flex justify-between items-center mt-2">
+              <span
+                class="bg-[#4c6b22] text-[#a4d007] px-2 py-0.5 text-xs font-bold rounded"
+                >-80%</span
+              >
+              <div class="text-right">
+                <p class="text-[10px] text-gray-500 line-through">450k</p>
+                <p class="text-steam-blue font-bold text-lg leading-none">
+                  30k
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="steam-card group relative rounded overflow-hidden border border-transparent hover:border-steam-blue transition-all duration-300 shadow-lg"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img
+              src="https://cdn.akamai.steamstatic.com/steam/apps/2195250/header.jpg"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20 backdrop-blur-sm gap-3"
+            >
+              <button
+                class="border-2 border-white text-white px-5 py-2 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#1b2838] transition-all duration-200 transform hover:scale-105 shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#16202d]">
+            <h3
+              class="text-white font-bold text-sm truncate mb-1 group-hover:text-steam-blue transition"
+            >
+              EA SPORTS FC™ 24
+            </h3>
+            <div class="flex justify-between items-center mt-2">
+              <span
+                class="bg-[#4c6b22] text-[#a4d007] px-2 py-0.5 text-xs font-bold rounded"
+                >-85%</span
+              >
+              <div class="text-right">
+                <p class="text-[10px] text-gray-500 line-through">1.0tr</p>
+                <p class="text-steam-blue font-bold text-lg leading-none">
+                  60k
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="steam-card group relative rounded overflow-hidden border border-transparent hover:border-steam-blue transition-all duration-300 shadow-lg"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img
+              src="https://cdn.akamai.steamstatic.com/steam/apps/2050650/header.jpg"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20 backdrop-blur-sm gap-3"
+            >
+              <button
+                class="border-2 border-white text-white px-5 py-2 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#1b2838] transition-all duration-200 transform hover:scale-105 shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#16202d]">
+            <h3
+              class="text-white font-bold text-sm truncate mb-1 group-hover:text-steam-blue transition"
+            >
+              Resident Evil 4
+            </h3>
+            <div class="flex justify-between items-center mt-2">
+              <span
+                class="bg-[#4c6b22] text-[#a4d007] px-2 py-0.5 text-xs font-bold rounded"
+                >-70%</span
+              >
+              <div class="text-right">
+                <p class="text-[10px] text-gray-500 line-through">800k</p>
+                <p class="text-steam-blue font-bold text-lg leading-none">
+                  40k
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="steam-card group relative rounded overflow-hidden border border-transparent hover:border-steam-blue transition-all duration-300 shadow-lg"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img
+              src="https://cdn.akamai.steamstatic.com/steam/apps/1091500/header.jpg"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20 backdrop-blur-sm gap-3"
+            >
+              <button
+                class="border-2 border-white text-white px-5 py-2 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#1b2838] transition-all duration-200 transform hover:scale-105 shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#16202d]">
+            <h3
+              class="text-white font-bold text-sm truncate mb-1 group-hover:text-steam-blue transition"
+            >
+              Cyberpunk 2077
+            </h3>
+            <div class="flex justify-between items-center mt-2">
+              <span
+                class="bg-[#4c6b22] text-[#a4d007] px-2 py-0.5 text-xs font-bold rounded"
+                >-80%</span
+              >
+              <div class="text-right">
+                <p class="text-[10px] text-gray-500 line-through">900k</p>
+                <p class="text-steam-blue font-bold text-lg leading-none">
+                  35k
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="steam-card group relative rounded overflow-hidden border border-transparent hover:border-steam-blue transition-all duration-300 shadow-lg"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img
+              src="https://cdn.akamai.steamstatic.com/steam/apps/1174180/header.jpg"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20 backdrop-blur-sm gap-3"
+            >
+              <button
+                class="border-2 border-white text-white px-5 py-2 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#1b2838] transition-all duration-200 transform hover:scale-105 shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#16202d]">
+            <h3
+              class="text-white font-bold text-sm truncate mb-1 group-hover:text-steam-blue transition"
+            >
+              Red Dead Redemption 2
+            </h3>
+            <div class="flex justify-between items-center mt-2">
+              <span
+                class="bg-[#4c6b22] text-[#a4d007] px-2 py-0.5 text-xs font-bold rounded"
+                >-75%</span
+              >
+              <div class="text-right">
+                <p class="text-[10px] text-gray-500 line-through">1.0tr</p>
+                <p class="text-steam-blue font-bold text-lg leading-none">
+                  40k
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="steam-card group relative rounded overflow-hidden border border-transparent hover:border-steam-blue transition-all duration-300 shadow-lg"
+        >
+          <div class="relative aspect-[16/9] overflow-hidden">
+            <img
+              src="https://cdn.akamai.steamstatic.com/steam/apps/1817070/header.jpg"
+              class="w-full h-full object-cover group-hover:scale-110 transition duration-700"
+            />
+            <div
+              class="absolute inset-0 bg-black/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center z-20 backdrop-blur-sm gap-3"
+            >
+              <button
+                class="border-2 border-white text-white px-5 py-2 font-bold text-xs uppercase tracking-widest hover:bg-white hover:text-[#1b2838] transition-all duration-200 transform hover:scale-105 shadow-[0_0_10px_rgba(255,255,255,0.3)]"
+              >
+                Xem chi tiết
+              </button>
+            </div>
+          </div>
+          <div class="p-3 bg-[#16202d]">
+            <h3
+              class="text-white font-bold text-sm truncate mb-1 group-hover:text-steam-blue transition"
+            >
+              Spider-Man Remastered
+            </h3>
+            <div class="flex justify-between items-center mt-2">
+              <span
+                class="bg-[#4c6b22] text-[#a4d007] px-2 py-0.5 text-xs font-bold rounded"
+                >-60%</span
+              >
+              <div class="text-right">
+                <p class="text-[10px] text-gray-500 line-through">1.1tr</p>
+                <p class="text-steam-blue font-bold text-lg leading-none">
+                  55k
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer
+      class="bg-[#171a21] border-t border-gray-800 text-center py-8 relative z-10"
+    >
+      <p class="text-gray-500 text-sm">
+        © 2025 SteamShop. Hệ thống bán game tự động 24/7.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
